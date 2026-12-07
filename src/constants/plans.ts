@@ -1,6 +1,11 @@
 export const SignupLink =
   "https://portal.attocampus.com/auth/signup";
 
+/** AA-6084 / AA-6083: AttoLearn role signup (free Independent Tutor / free Tuition Centre plans). */
+export const AttoLearnAppUrl = "https://al.attolearn.com";
+export const TutorJoinLink = `${AttoLearnAppUrl}/signup?role=tutor`;
+export const CentreJoinLink = `${AttoLearnAppUrl}/signup?role=centre`;
+
 export type PlanSection = {
   heading?: string;
   items: string[];
