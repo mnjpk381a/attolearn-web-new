@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { CentreJoinLink } from "@/constants/plans";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -206,17 +207,17 @@ export default function TuitionCentresPage() {
               a clear record of who did what.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
-              <Link
-                href="/contact"
+              <a
+                href={CentreJoinLink}
                 className="inline-flex h-12 items-center gap-2 rounded-lg bg-[#f4a517] px-6 text-sm font-bold text-white"
               >
-                Book a Tuition Centre Demo <ArrowRight className="h-4 w-4" />
-              </Link>
+                Start Free <ArrowRight className="h-4 w-4" />
+              </a>
               <Link
                 href="/contact"
                 className="inline-flex h-12 items-center rounded-lg border border-[#07818a] bg-white px-7 text-sm font-bold text-[#075e65]"
               >
-                Contact Sales
+                Book a Tuition Centre Demo
               </Link>
             </div>
           </div>
@@ -829,20 +830,20 @@ export default function TuitionCentresPage() {
             See it with your own roster
           </h2>
           <p className="mt-2 text-base text-white/90">
-            A demo built around how your centre actually runs.
+            Start free with 2 learners and 2 teachers, or book a demo built around how your centre runs.
           </p>
           <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
-            <Link
-              href="/contact"
+            <a
+              href={CentreJoinLink}
               className="inline-flex h-12 items-center justify-center rounded-md bg-[#f4aa17] px-7 text-sm font-bold text-white"
             >
-              Book a Tuition Centre Demo
-            </Link>
+              Start Free
+            </a>
             <Link
               href="/contact"
               className="inline-flex h-12 items-center justify-center rounded-md border border-white/90 px-7 text-sm font-bold text-white"
             >
-              Contact Sales
+              Book a Tuition Centre Demo
             </Link>
           </div>
         </div>
@@ -947,7 +948,7 @@ export default function TuitionCentresPage() {
           </p>
           <div className="mt-7 flex w-full max-w-sm flex-col justify-center gap-3 sm:w-auto sm:max-w-none sm:flex-row">
             <a
-              href="https://portal.attocampus.com/signup"
+              href={CentreJoinLink}
               className="inline-flex h-12 items-center justify-center rounded-md bg-[#f5aa12] px-9 text-sm font-bold text-white shadow-sm transition hover:bg-[#e99c00]"
             >
               Start Free
