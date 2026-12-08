@@ -1,31 +1,9 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
-
-type ContactFormState = {
-  personName: string;
-  email: string;
-  subject: string;
-  message: string;
-};
-
-type Status = "idle" | "loading" | "success" | "error";
-
-function cn(...classes: Array<string | false | null | undefined>) {
-  return classes.filter(Boolean).join(" ");
-}
+import { useMemo } from "react";
+import { FEEDBACK_FORM_URL } from "@/constants/support";
 
 export default function ContactPage() {
-  const [form, setForm] = useState<ContactFormState>({
-    personName: "",
-    email: "",
-    subject: "",
-    message: "",
-  });
-
-  const [status, setStatus] = useState<Status>("idle");
-  const [error, setError] = useState<string>("");
-
   const addresses = useMemo(
     () => [
       {
@@ -53,40 +31,6 @@ export default function ContactPage() {
   const mapSrc = `https://www.google.com/maps?q=${encodeURIComponent(
     mapAddress
   )}&output=embed`;
-
-  const onChange =
-    (key: keyof ContactFormState) =>
-    (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-      setForm((p) => ({ ...p, [key]: e.target.value }));
-    };
-
-  async function onSubmit(e: React.FormEvent) {
-    e.preventDefault();
-    setStatus("loading");
-    setError("");
-
-    try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
-      });
-
-      if (!res.ok) {
-        const data = await res.json().catch(() => null);
-        throw new Error(
-          data?.message || "An error occurred. Please try again."
-        );
-      }
-
-      setStatus("success");
-      setForm({ personName: "", email: "", subject: "", message: "" });
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    } catch (err: any) {
-      setStatus("error");
-      setError(err?.message || "An error occurred. Please try again.");
-    }
-  }
 
   return (
     <section className="bg-white mt-4">
@@ -150,91 +94,31 @@ export default function ContactPage() {
             </div>
           </div>
 
-          {/* Right: Form */}
+          {/* Right: help and feedback */}
           <div className="lg:col-span-8">
             <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
-              <form onSubmit={onSubmit} className="space-y-4">
-                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                  <div>
-                    <input
-                      type="text"
-                      required
-                      placeholder="Your Name"
-                      value={form.personName}
-                      onChange={onChange("personName")}
-                      className="w-full rounded-md border border-[#007381] bg-white px-3 py-2.5 text-sm text-black placeholder:text-black focus:outline-none focus:ring-2 focus:ring-[#0e6f7f]/30"
-                    />
-                  </div>
-
-                  <div>
-                    <input
-                      type="email"
-                      required
-                      placeholder="Your Email"
-                      value={form.email}
-                      onChange={onChange("email")}
-                      className="w-full rounded-md border border-[#007381] bg-white px-3 py-2.5 text-sm text-black placeholder:text-black focus:outline-none focus:ring-2 focus:ring-[#0e6f7f]/30"
-                    />
-                  </div>
-                </div>
-
-                <div>
-                  <input
-                    type="text"
-                    required
-                    placeholder="Subject"
-                    value={form.subject}
-                    onChange={onChange("subject")}
-                    className="w-full rounded-md border border-[#007381] bg-white px-3 py-2.5 text-sm text-black placeholder:text-black focus:outline-none focus:ring-2 focus:ring-[#0e6f7f]/30"
-                  />
-                </div>
-
-                <div>
-                  <textarea
-                    required
-                    rows={5}
-                    placeholder="Message"
-                    value={form.message}
-                    onChange={onChange("message")}
-                    className="w-full resize-none rounded-md border border-[#007381] bg-white px-3 py-2.5 text-sm text-black placeholder:text-black focus:outline-none focus:ring-2 focus:ring-[#0e6f7f]/30"
-                  />
-                </div>
-
-                {/* Status messages */}
-                <div className="min-h-11">
-                  {status === "loading" ? (
-                    <div className="text-sm font-semibold text-slate-700">
-                      Loading…
-                    </div>
-                  ) : null}
-
-                  {status === "error" ? (
-                    <div className="rounded-md bg-red-50 px-3 py-2 text-sm font-semibold text-red-700">
-                      {error}
-                    </div>
-                  ) : null}
-
-                  {status === "success" ? (
-                    <div className="rounded-md bg-[#0e6f7f] px-3 py-2 text-sm font-semibold text-white">
-                      Your message has been sent. Thank you!
-                    </div>
-                  ) : null}
-                </div>
-
-                <div className="text-center">
-                  <button
-                    type="submit"
-                    disabled={status === "loading"}
-                    className={cn(
-                      "inline-flex w-full items-center justify-center rounded-md px-4 py-2.5 text-sm font-extrabold text-white transition sm:w-auto",
-                      "bg-[#0e6f7f] hover:opacity-95",
-                      status === "loading" && "cursor-not-allowed opacity-70"
-                    )}
-                  >
-                    Send Message
-                  </button>
-                </div>
-              </form>
+              <h2 className="text-xl font-extrabold text-slate-900">Get help or send feedback</h2>
+              <p className="mt-3 text-sm text-slate-700">
+                Use our help and feedback form for questions, problems or ideas. You choose whether we reply by email,
+                WhatsApp or not at all, and you can send feedback without giving any contact details.
+              </p>
+              <p className="mt-3 text-sm text-slate-700">
+                Please don&apos;t include passwords, sign-in codes, payment card details or information about a child.
+              </p>
+              <div className="mt-5 flex flex-col gap-3 sm:flex-row">
+                <a
+                  href={FEEDBACK_FORM_URL}
+                  className="inline-flex items-center justify-center rounded-md bg-[#0e6f7f] px-4 py-2.5 text-sm font-extrabold text-white hover:opacity-95"
+                >
+                  Open the help and feedback form
+                </a>
+                <a
+                  href="mailto:info@attolearn.com"
+                  className="inline-flex items-center justify-center rounded-md border border-[#007381] px-4 py-2.5 text-sm font-extrabold text-[#0e6f7f] hover:bg-slate-50"
+                >
+                  Email info@attolearn.com
+                </a>
+              </div>
             </div>
           </div>
         </div>
