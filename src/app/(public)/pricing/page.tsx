@@ -21,9 +21,11 @@ import {
   formatPrice,
   getCountryPricing,
   getFourthChildPrice,
+  getPrivateInvitePricing,
   isPricedCountry,
 } from "@/lib/pricing";
 import { detectCountryCode } from "@/lib/pricing/detect";
+import { FamilySignupLink } from "@/constants/plans";
 
 type Audience = "families" | "tutor" | "centre";
 const audiences: { id: Audience; label: string; icon: typeof Users }[] = [
@@ -101,6 +103,7 @@ export default function PricingPage() {
   const pricing = getCountryPricing(countryCode);
   const price = (amount: number) => formatPrice(pricing.currency, amount);
   const fourthChild = price(getFourthChildPrice(pricing.code));
+  const privateInvite = getPrivateInvitePricing(pricing.code);
   return (
     <main className="overflow-hidden bg-[#fffefb] text-[#092f3d]">
       <section className="pricing-hero relative flex min-h-0 items-center overflow-hidden bg-[#f8fdff] px-4 py-7 text-center sm:min-h-130 sm:py-10 lg:h-110 lg:min-h-0 lg:py-6">
@@ -133,7 +136,7 @@ export default function PricingPage() {
           </p>
           <div className="mt-4 flex flex-col justify-center gap-3 sm:mt-5 sm:flex-row sm:gap-4">
             <Link
-              href="#"
+              href={FamilySignupLink}
               className="inline-flex h-12 min-w-56 items-center justify-center gap-5 rounded-lg bg-linear-to-r from-[#ff9800] to-[#ffb20b] px-8 font-bold text-white shadow-lg shadow-amber-200/50 sm:h-14"
             >
               Start Free <ArrowRight className="h-5 w-5" />
@@ -293,6 +296,48 @@ export default function PricingPage() {
               </article>
             </div>
 
+            {privateInvite && (
+              <section
+                aria-labelledby="private-invite-heading"
+                data-testid="private-invite-offer"
+                className="mx-auto mt-6 flex max-w-4xl flex-col gap-5 rounded-xl border-2 border-dashed border-[#0b9698] bg-white p-6 text-left sm:flex-row sm:items-center"
+              >
+                <span className="grid size-16 shrink-0 place-items-center rounded-full bg-[#e6f6f6] text-[#0b7f87]">
+                  <Percent className="size-8" strokeWidth={2.5} />
+                </span>
+                <div className="flex-1">
+                  <div className="text-xs font-bold uppercase tracking-wide text-[#0b7f87]">
+                    By private invitation only
+                  </div>
+                  <h3
+                    id="private-invite-heading"
+                    className="mt-1 text-xl font-bold text-[#075966]"
+                  >
+                    Invited by a Founder family? Family at 50% off
+                  </h3>
+                  <div className="mt-2 text-2xl font-extrabold text-[#075966]">
+                    {billingCycle === "monthly"
+                      ? `${price(privateInvite.monthly)} per month`
+                      : `${price(privateInvite.annual)} per year`}
+                    <span className="ml-2 text-base font-normal text-slate-600">
+                      {billingCycle === "monthly"
+                        ? `or ${price(privateInvite.annual)} a year`
+                        : `or ${price(privateInvite.monthly)} per month`}
+                    </span>
+                  </div>
+                  <p className="mt-2 text-sm leading-6 text-slate-600">
+                    The AttoLearn Family package at half price for as long as
+                    your membership continues. Join, or sign in to your existing
+                    account, through the personal invitation link a Founder
+                    family shares with you and the offer is applied
+                    automatically. Families already paying move to the 50% price
+                    at their next renewal. There is no code to enter and no
+                    extra free month.
+                  </p>
+                </div>
+              </section>
+            )}
+
             <div className="mx-auto mt-6 grid max-w-4xl gap-4">
               <div className="flex flex-col gap-5 rounded-xl border border-[#aadbdc] bg-[#f0fbfb] p-6 text-left sm:flex-row sm:items-center">
                 <span className="grid size-20 shrink-0 place-items-center rounded-full bg-white text-3xl shadow-sm">
@@ -433,7 +478,7 @@ export default function PricingPage() {
             </p>
             <div className="mt-6 flex flex-col justify-center gap-4 sm:flex-row">
               <Link
-                href="#"
+                href={FamilySignupLink}
                 className="inline-flex h-13 min-w-52 items-center justify-center gap-4 rounded-lg bg-linear-to-r from-[#ff8a00] to-[#ffad0b] px-7 font-bold text-white"
               >
                 Start Free <ArrowRight className="h-5 w-5" />

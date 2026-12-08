@@ -5,6 +5,10 @@ export const SignupLink =
 export const AttoLearnAppUrl = "https://al.attolearn.com";
 export const TutorJoinLink = `${AttoLearnAppUrl}/signup?role=tutor`;
 export const CentreJoinLink = `${AttoLearnAppUrl}/signup?role=centre`;
+/** LR-09 (AA-5930): parent / family signup, sign-in and the no-account practice demo on the AttoLearn portal. */
+export const FamilySignupLink = `${AttoLearnAppUrl}/signup?role=parent`;
+export const SignInLink = `${AttoLearnAppUrl}/`;
+export const TryDemoLink = `${AttoLearnAppUrl}/try`;
 
 export type PlanSection = {
   heading?: string;

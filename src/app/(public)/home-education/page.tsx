@@ -20,6 +20,7 @@ import {
   LockKeyhole,
   Shield,
 } from "lucide-react";
+import { FamilySignupLink } from "@/constants/plans";
 
 const benefits = [
   [
@@ -194,7 +195,7 @@ export default function HomeEducationPage() {
               check.
             </p>
             <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-              <Button href="#">Start Home Learning</Button>
+              <Button href={FamilySignupLink}>Start Home Learning</Button>
               <Button href="/pricing" outline>
                 Explore Family Pricing
               </Button>
@@ -1101,9 +1102,7 @@ export default function HomeEducationPage() {
           </p>
           <div className="mt-6 flex w-full flex-col justify-center gap-3 sm:w-auto sm:flex-row">
             <a
-              href="#"
-              target="_blank"
-              rel="noopener noreferrer"
+              href={FamilySignupLink}
               className="inline-flex min-h-12 items-center justify-center rounded-lg bg-[#f6a914] px-9 text-[16px] font-extrabold text-white shadow-[0_8px_20px_rgba(0,0,0,.15)] transition hover:bg-[#df970d]"
             >
               Start Free
