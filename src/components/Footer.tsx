@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { FEEDBACK_FORM_URL } from "@/constants/support";
 import { social } from "@/constants/social";
 
 export default function Footer() {
@@ -138,9 +139,10 @@ export default function Footer() {
                   </Link>
                 </li>
                 <li>
-                  <Link href="#" prefetch={false} className="hover:underline">
-                    Resources
-                  </Link>
+                  {/* LR-07: the help and feedback form feeds the staff feedback inbox (AA-5980). */}
+                  <a href={FEEDBACK_FORM_URL} className="hover:underline">
+                    Help &amp; feedback
+                  </a>
                 </li>
                 <li>
                   <Link
