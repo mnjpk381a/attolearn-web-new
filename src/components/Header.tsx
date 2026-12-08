@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { navItems } from "@/constants/navigation";
+import { SignInLink } from "@/constants/plans";
 
 function isActive(pathname: string, href: string) {
   if (href === "/") return pathname === "/";
@@ -167,9 +168,7 @@ export default function Header() {
             </Link> */}
           </nav>
           <a
-            href="#"
-            // target="_blank"
-            rel="noopener noreferrer"
+            href={SignInLink}
             className="hidden translate-y-1 shrink-0 items-center justify-center whitespace-nowrap rounded-lg bg-[#077784] px-4 py-2 text-[13px] font-semibold text-white transition hover:bg-[#005e66] focus:outline-none focus-visible:outline-none focus:ring-0 xl:inline-flex 2xl:text-sm"
             onClick={() => {
               setMobileOpen(false);
@@ -306,9 +305,7 @@ export default function Header() {
               })}
 
               <a
-                href="#"
-                // target="_blank"
-                rel="noopener noreferrer"
+                href={SignInLink}
                 className="mt-2 inline-flex w-full items-center justify-center rounded-lg bg-[#077784] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#005e66] focus:outline-none focus-visible:outline-none focus:ring-0"
                 onClick={() => {
                   setMobileOpen(false);

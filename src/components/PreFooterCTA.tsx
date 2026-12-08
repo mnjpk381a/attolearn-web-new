@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { FamilySignupLink } from "@/constants/plans";
 
 export default function PreFooterCTA() {
   return (
@@ -21,9 +22,7 @@ export default function PreFooterCTA() {
             </p>
             <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
               <a
-                href="#"
-                target="_blank"
-                rel="noopener noreferrer"
+                href={FamilySignupLink}
                 className="inline-flex h-11 items-center justify-center rounded-md bg-[#f4aa17] px-7 text-sm font-semibold text-white transition hover:bg-[#dc9411]"
               >
                 Start Free

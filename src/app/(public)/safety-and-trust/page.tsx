@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { SignupLink } from "@/constants/plans";
+import { FamilySignupLink } from "@/constants/plans";
 import {
   ArrowRight,
   Bot,
@@ -892,7 +892,7 @@ export default function SafetyAndTrustPage() {
             </p>
             <div className="mt-5 flex justify-center gap-3">
               <Link
-                href={SignupLink}
+                href={FamilySignupLink}
                 className="rounded-md bg-[#f4a40a] px-7 py-3 text-sm font-bold"
               >
                 Start Free

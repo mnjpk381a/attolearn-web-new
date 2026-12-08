@@ -108,13 +108,37 @@ export function getFourthChildPrice(code: string): number {
   );
 }
 
-const numberFormat = new Intl.NumberFormat("en-US", {
+/**
+ * LR-09 (AA-5930): the private 50% Family offer (Tier 2) from the 2 November 2026 Management Review.
+ * A Family package at half price for families who join through an activated Tier 1 family's personal
+ * invitation link. It is not on public sale, and only the Australian figures are approved, so other
+ * markets return null and the page shows nothing for them.
+ */
+const privateInviteFamily: Record<string, { monthly: number; annual: number }> = {
+  AU: { monthly: 6.5, annual: 62.5 },
+};
+
+export function getPrivateInvitePricing(
+  code: string,
+): { monthly: number; annual: number } | null {
+  return privateInviteFamily[code.toUpperCase()] ?? null;
+}
+
+const wholeFormat = new Intl.NumberFormat("en-US", {
+  maximumFractionDigits: 0,
+});
+const centsFormat = new Intl.NumberFormat("en-US", {
+  minimumFractionDigits: 2,
   maximumFractionDigits: 2,
 });
 
-/** "AUD 19", "IDR 120,000", "KWD 4.5" — currency code first, as the page has always shown. */
+/**
+ * "AUD 19", "IDR 120,000", "AUD 6.50", "KWD 4.50": currency code first, as the page has always shown.
+ * Whole amounts have no decimals; anything with cents always shows two places (never "AUD 6.5").
+ */
 export function formatPrice(currency: string, amount: number): string {
-  return `${currency} ${numberFormat.format(amount)}`;
+  const format = Number.isInteger(amount) ? wholeFormat : centsFormat;
+  return `${currency} ${format.format(amount)}`;
 }
 
 export const PRICING_COUNTRY_STORAGE_KEY = "attolearn.pricing.country";

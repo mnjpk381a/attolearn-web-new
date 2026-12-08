@@ -118,7 +118,7 @@ export default function Footer() {
                   </Link>
                 </li>{" "}
                 <li>
-                  <Link href="#" prefetch={false} className="hover:underline">
+                  <Link href="/resellers" prefetch={false} className="hover:underline">
                     Partners
                   </Link>
                 </li>
@@ -151,6 +151,24 @@ export default function Footer() {
                     className="hover:underline"
                   >
                     Privacy Policy
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/termsofservice"
+                    prefetch={false}
+                    className="hover:underline"
+                  >
+                    Terms of Service
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/safety-and-trust"
+                    prefetch={false}
+                    className="hover:underline"
+                  >
+                    Safety &amp; Trust
                   </Link>
                 </li>
               </ul>
