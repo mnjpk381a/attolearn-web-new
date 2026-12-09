@@ -94,7 +94,7 @@ export const searchPages: SearchPage[] = [
   },
   {
     path: "/termsofservice",
-    title: "AttoLearn terms of service",
+    title: "AttoLearn terms of use",
     description: "Read the terms that apply when using AttoLearn services.",
     published: true,
     parent: "/",

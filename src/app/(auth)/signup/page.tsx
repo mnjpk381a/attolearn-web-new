@@ -578,7 +578,7 @@ export default function AuthSignupPage() {
                 rel="noopener noreferrer"
                 className="font-semibold text-[#007381] hover:underline"
               >
-                Terms of Service
+                Terms of Use
               </a>{" "}
               and{" "}
               <a

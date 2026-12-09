@@ -1,5 +1,7 @@
 "use client";
 
+import LegalLastUpdated from "@/components/LegalLastUpdated";
+
 import { useState } from "react";
 
 type SectionCardProps = {
@@ -75,6 +77,7 @@ export default function PrivacyPolicyPage() {
           <h1 className="text-2xl font-bold tracking-tight text-teal-700">
             Our Privacy Policy
           </h1>
+          <LegalLastUpdated document="privacy" />
         </div>
 
         <div className="space-y-6">
