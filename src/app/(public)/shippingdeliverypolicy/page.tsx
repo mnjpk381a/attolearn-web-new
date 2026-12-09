@@ -1,3 +1,5 @@
+import LegalLastUpdated from "@/components/LegalLastUpdated";
+
 export default function ShippingDeliveryPolicyPage() {
   return (
     <main className="min-h-screen bg-gray-50 pt-10 pb-16">
@@ -8,6 +10,7 @@ export default function ShippingDeliveryPolicyPage() {
               <h1 className="text-2xl font-bold text-teal-700">
                 Shipping and Delivery Policy
               </h1>
+              <LegalLastUpdated document="delivery" />
             </div>
 
             <div className="space-y-10 text-base leading-7 text-gray-700">

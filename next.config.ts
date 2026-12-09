@@ -9,6 +9,17 @@ const nextConfig: NextConfig = {
         destination: "/paper-generator",
         statusCode: 301,
       },
+      // AA-6100: the Terms link to the cancellation policy used /returnpolicy, which never existed.
+      {
+        source: "/returnpolicy",
+        destination: "/cancellationpolicy",
+        statusCode: 301,
+      },
+      {
+        source: "/terms-of-use",
+        destination: "/termsofservice",
+        statusCode: 301,
+      },
     ];
   },
   async headers() {

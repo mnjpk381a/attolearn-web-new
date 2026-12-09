@@ -1,3 +1,5 @@
+import LegalLastUpdated from "@/components/LegalLastUpdated";
+
 export default function CancellationPolicyPage() {
   return (
     <main className="min-h-screen bg-gray-50 pt-10 pb-16">
@@ -8,6 +10,7 @@ export default function CancellationPolicyPage() {
               <h1 className="text-2xl font-bold text-teal-700">
                 Return / Cancellation Policy
               </h1>
+              <LegalLastUpdated document="cancellation" />
             </div>
 
             <div className="space-y-10 text-base leading-7 text-gray-700">

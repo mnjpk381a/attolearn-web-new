@@ -48,6 +48,6 @@ test("the footer has working Partners, Terms and Safety links", () => {
   const footer = read("src/components/Footer.tsx");
   assert.doesNotMatch(footer, /href="#"/);
   assert.match(footer, /href="\/resellers"[\s\S]{0,80}Partners/);
-  assert.match(footer, /href="\/termsofservice"/);
+  assert.match(footer, /LEGAL_DOCUMENTS\.map/); // Terms of Use and the other legal pages (AA-6100)
   assert.match(footer, /href="\/safety-and-trust"/);
 });

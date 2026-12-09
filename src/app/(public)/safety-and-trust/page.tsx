@@ -730,7 +730,7 @@ export default function SafetyAndTrustPage() {
                 "/privacypolicy",
               ],
               [
-                "Terms and Conditions",
+                "Terms of Use",
                 "The agreement between you and AttoLearn.",
                 "Read the terms",
                 "/termsofservice",

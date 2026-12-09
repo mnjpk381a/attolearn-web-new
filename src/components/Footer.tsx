@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { FEEDBACK_FORM_URL } from "@/constants/support";
 import { social } from "@/constants/social";
+import { LEGAL_DOCUMENTS } from "@/lib/legal/documents";
 
 export default function Footer() {
   return (
@@ -146,24 +147,6 @@ export default function Footer() {
                 </li>
                 <li>
                   <Link
-                    href="/privacypolicy"
-                    prefetch={false}
-                    className="hover:underline"
-                  >
-                    Privacy Policy
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/termsofservice"
-                    prefetch={false}
-                    className="hover:underline"
-                  >
-                    Terms of Service
-                  </Link>
-                </li>
-                <li>
-                  <Link
                     href="/safety-and-trust"
                     prefetch={false}
                     className="hover:underline"
@@ -248,7 +231,24 @@ export default function Footer() {
             </div>
           </div>
 
-          <div className="mt-8 text-center text-sm text-white/90">
+          {/* AA-6100: every legal page, on desktop and mobile. */}
+          <nav aria-label="Legal" className="mt-8">
+            <ul className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-sm text-white/90">
+              {LEGAL_DOCUMENTS.map((doc) => (
+                <li key={doc.key}>
+                  <Link
+                    href={doc.path}
+                    prefetch={false}
+                    className="inline-block py-1 hover:underline"
+                  >
+                    {doc.title}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <div className="mt-6 text-center text-sm text-white/90">
             <p>
               © <span>Copyright</span>{" "}
               <strong className="px-1">AttoLearn</strong>{" "}

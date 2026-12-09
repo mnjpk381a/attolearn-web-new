@@ -1,5 +1,7 @@
 "use client";
 
+import LegalLastUpdated from "@/components/LegalLastUpdated";
+
 import { useState } from "react";
 import Link from "next/link";
 
@@ -49,6 +51,7 @@ export default function TermsOfServicePage() {
         <div className="mx-auto max-w-7xl px-3 sm:px-4 lg:px-6">
           <div className="text-center">
             <h1 className="text-2xl font-bold text-teal-700">Terms of Use</h1>
+            <LegalLastUpdated document="terms" />
           </div>
         </div>
       </section>
@@ -566,7 +569,7 @@ export default function TermsOfServicePage() {
                   For details on cancellations and subscription returns, please
                   see our{" "}
                   <Link
-                    href="/returnpolicy"
+                    href="/cancellationpolicy"
                     className="text-[#007381] hover:underline"
                   >
                     Return Policy
