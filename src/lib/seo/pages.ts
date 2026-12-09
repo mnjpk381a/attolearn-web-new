@@ -93,6 +93,16 @@ export const searchPages: SearchPage[] = [
     related: ["/contact"],
   },
   {
+    // LR-05 (AA-5926): unpublished (noindex, not in the sitemap) until the copy is approved.
+    path: "/start-here",
+    title: "Start here: getting started with AttoLearn",
+    description:
+      "Create a free family account, see Australian Family prices, start your child's first practice and find help.",
+    published: false,
+    parent: "/",
+    related: ["/pricing", "/faq"],
+  },
+  {
     path: "/termsofservice",
     title: "AttoLearn terms of use",
     description: "Read the terms that apply when using AttoLearn services.",

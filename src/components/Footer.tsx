@@ -131,6 +131,16 @@ export default function Footer() {
               <h4 className="text-white font-semibold">Support</h4>
               <ul className="mt-3 space-y-2 text-sm text-white/90">
                 <li>
+                  {/* LR-05: the getting-started page official profiles link to. */}
+                  <Link
+                    href="/start-here"
+                    prefetch={false}
+                    className="hover:underline"
+                  >
+                    Start here
+                  </Link>
+                </li>
+                <li>
                   <Link
                     href="/contact"
                     prefetch={false}

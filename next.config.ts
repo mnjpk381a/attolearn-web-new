@@ -20,6 +20,13 @@ const nextConfig: NextConfig = {
         destination: "/termsofservice",
         statusCode: 301,
       },
+      // LR-05 (AA-5926): a personal invitation link shared with the website address keeps its code and opens
+      // the portal invitation page (AA-5168), which checks it. Temporary, so the portal stays the owner.
+      {
+        source: "/join/:code",
+        destination: "https://al.attolearn.com/join/:code",
+        permanent: false,
+      },
     ];
   },
   async headers() {
@@ -44,6 +51,8 @@ const nextConfig: NextConfig = {
       "sms",
       "papergenerator/demo",
       "resellers/applicationform",
+      "family-and-friends",
+      "join",
     ];
     return privatePaths.map((path) => ({
       source: `/${path}/:path*`,
