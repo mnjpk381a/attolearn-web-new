@@ -27,6 +27,19 @@ const nextConfig: NextConfig = {
         destination: "https://al.attolearn.com/join/:code",
         permanent: false,
       },
+      // AA-5980: attolearn.com/feedback is the public Feedback & Help address. A link that already
+      // says where it came from (?source=whatsapp) keeps it; otherwise it is tagged as the website.
+      {
+        source: "/feedback",
+        has: [{ type: "query", key: "source" }],
+        destination: "https://al.attolearn.com/feedback",
+        permanent: false,
+      },
+      {
+        source: "/feedback",
+        destination: "https://al.attolearn.com/feedback?source=website",
+        permanent: false,
+      },
     ];
   },
   async headers() {
