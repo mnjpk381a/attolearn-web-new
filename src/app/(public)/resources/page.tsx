@@ -607,25 +607,8 @@ export default function ResourcesPage() {
             </h4>
           </div>
 
-          <div className="mt-8">
-            <h3 className="text-xl font-extrabold">Download Now</h3>
-
-            <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center">
-              <a
-                href="https://play.google.com/store/apps/details?id=com.attobility"
-                className="inline-flex items-center justify-center gap-2 rounded-md border border-white/70 px-4 py-2 text-sm font-bold text-white hover:bg-white/10"
-              >
-                <span aria-hidden>▶</span> Play Store
-              </a>
-
-              <a
-                href="https://apps.apple.com/au/app/attobility/id6474482437"
-                className="inline-flex items-center justify-center gap-2 rounded-md border border-white/70 px-4 py-2 text-sm font-bold text-white hover:bg-white/10"
-              >
-                <span aria-hidden></span> App Store
-              </a>
-            </div>
-          </div>
+          {/* LR-09 K-03: the old Attobility app store buttons were removed. AttoLearn store links
+              live on /start-here (NEXT_PUBLIC_APP_STORE_URL / NEXT_PUBLIC_PLAY_STORE_URL). */}
         </div>
       </section>
 
