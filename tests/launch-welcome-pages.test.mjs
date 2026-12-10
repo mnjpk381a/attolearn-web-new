@@ -101,9 +101,10 @@ test("Family & Friends is private; Start here is unpublished until the copy is a
 });
 
 test("a website /join link keeps its code and opens the portal invitation page", () => {
+  // A forwarding page, not a redirect: the IIS proxy rewrote the redirect's host and it looped (AA-5980).
   assert.match(
-    config,
-    /source: "\/join\/:code",\s*destination: "https:\/\/al\.attolearn\.com\/join\/:code",\s*permanent: false/,
+    read("src/app/join/[code]/route.ts"),
+    /forwardPage\(portalUrl\(`\/join\/\$\{encodeURIComponent\(code\)\}`, query\)/,
   );
 });
 
