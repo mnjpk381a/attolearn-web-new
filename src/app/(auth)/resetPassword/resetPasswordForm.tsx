@@ -1,14 +1,14 @@
 "use client";
 
 import axios from "axios";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import { FormEvent, useMemo, useState } from "react";
 import { FaCircleCheck, FaCircleExclamation } from "react-icons/fa6";
 import API from "@/constants/API";
+import { FamilySignupLink, SignInLink } from "@/constants/plans";
 
 export default function ResetPasswordForm() {
   const searchParams = useSearchParams();
-  const router = useRouter();
   const email = useMemo(() => searchParams.get("email") || "", [searchParams]);
 
   const [token, setToken] = useState("");
@@ -60,7 +60,7 @@ export default function ResetPasswordForm() {
 
       if (data?.message === "Password has been reset successfully.") {
         setMessage("Password updated successfully.");
-        setTimeout(() => router.push("/login"), 1000);
+        setTimeout(() => window.location.assign(SignInLink), 1000);
         return;
       }
 
@@ -169,11 +169,11 @@ export default function ResetPasswordForm() {
         </form>
 
         <div className="flex items-center justify-between p-4">
-          <a href="/login" className="font-bold text-[#007381] hover:underline">
+          <a href={SignInLink} className="font-bold text-[#007381] hover:underline">
             Login
           </a>
           <a
-            href="/signup"
+            href={FamilySignupLink}
             className="text-lg font-bold text-[#007381] hover:underline"
           >
             Register

@@ -6,6 +6,7 @@ import { FormEvent, useState } from "react";
 import toast from "react-hot-toast";
 import { FaCircleExclamation, FaEnvelope } from "react-icons/fa6";
 import API from "@/constants/API";
+import { FamilySignupLink, SignInLink } from "@/constants/plans";
 
 export default function ForgotPasswordPage() {
   const router = useRouter();
@@ -96,11 +97,11 @@ export default function ForgotPasswordPage() {
         </form>
 
         <div className="flex items-center justify-between p-4">
-          <a href="/login" className="font-bold text-[#007381] hover:underline">
+          <a href={SignInLink} className="font-bold text-[#007381] hover:underline">
             Login
           </a>
           <a
-            href="/signup"
+            href={FamilySignupLink}
             className="text-lg font-bold text-[#007381] hover:underline"
           >
             Register
