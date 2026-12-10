@@ -33,3 +33,13 @@ test("the forwarding page answers 200 with no Location header and only ever poin
   assert.match(forward, /new URL\(target\)\.origin !== PORTAL_ORIGIN/);
   assert.match(forward, /"Cache-Control": "no-store"/);
 });
+
+test("AA-5941 (G04 R5): attolearn.com/login and /signup forward to the portal instead of the broken website forms", () => {
+  const login = read("src/app/(auth)/login/route.ts");
+  const signup = read("src/app/(auth)/signup/route.ts");
+  assert.match(login, /forwardPage\(portalUrl\("\/", new URL\(request\.url\)\.searchParams\), "AttoLearn sign-in"\)/);
+  assert.match(signup, /forwardPage\(portalUrl\("\/signup", new URL\(request\.url\)\.searchParams\), "AttoLearn sign-up"\)/);
+  // The old pages posted to alapis users/signin and users/signup, which don't exist.
+  assert.throws(() => read("src/app/(auth)/login/page.tsx"));
+  assert.throws(() => read("src/app/(auth)/signup/page.tsx"));
+});

@@ -113,10 +113,8 @@ test("legal links on the site point at pages that exist", () => {
 
 test("the site calls the Terms document Terms of Use everywhere", () => {
   assert.match(read("src/lib/seo/pages.ts"), /title: "AttoLearn terms of use"/);
-  assert.match(
-    read("src/app/(auth)/signup/page.tsx"),
-    /termsofservice"[\s\S]{0,200}Terms of Use/,
-  );
+  // AA-5941: website sign-up now forwards to the portal, whose sign-up form carries the Terms of Use link (AA-6046).
+  assert.match(read("src/app/(auth)/signup/route.ts"), /portalUrl\("\/signup"/);
   assert.match(
     read("src/app/(public)/safety-and-trust/page.tsx"),
     /"Terms of Use",\s*"The agreement between you and AttoLearn\."/,
