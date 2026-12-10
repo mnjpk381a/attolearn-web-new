@@ -20,26 +20,9 @@ const nextConfig: NextConfig = {
         destination: "/termsofservice",
         statusCode: 301,
       },
-      // LR-05 (AA-5926): a personal invitation link shared with the website address keeps its code and opens
-      // the portal invitation page (AA-5168), which checks it. Temporary, so the portal stays the owner.
-      {
-        source: "/join/:code",
-        destination: "https://al.attolearn.com/join/:code",
-        permanent: false,
-      },
-      // AA-5980: attolearn.com/feedback is the public Feedback & Help address. A link that already
-      // says where it came from (?source=whatsapp) keeps it; otherwise it is tagged as the website.
-      {
-        source: "/feedback",
-        has: [{ type: "query", key: "source" }],
-        destination: "https://al.attolearn.com/feedback",
-        permanent: false,
-      },
-      {
-        source: "/feedback",
-        destination: "https://al.attolearn.com/feedback?source=website",
-        permanent: false,
-      },
+      // LR-05 /join/:code and AA-5980 /feedback are not redirects: the IIS proxy rewrites a redirect's host back
+      // to attolearn.com and they looped. They're served by src/app/join/[code]/route.ts and
+      // src/app/feedback/route.ts, which forward the browser to the portal (src/lib/portal-forward.ts).
     ];
   },
   async headers() {
