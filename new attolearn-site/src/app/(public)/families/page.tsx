@@ -290,7 +290,7 @@ export default function FamiliesPage() {
             />
           </div>
         </div>
-      </section>{" "}
+      </section><div className="mx-auto max-w-7xl px-3 py-5 sm:px-4 lg:px-6"><Link href="/adaptive-learning#learn-first" className="font-bold text-[#075f68] underline">See the Learn First lesson and practice example →</Link></div>{" "}
       <section className="bg-linear-to-b from-[#f4faff] to-white py-20">
         <div className="site-container">
           <Title eyebrow="What families receive">

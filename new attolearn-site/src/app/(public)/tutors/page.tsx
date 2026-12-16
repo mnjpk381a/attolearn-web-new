@@ -354,7 +354,7 @@ export default function TutorsPage() {
           />
         </div>
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-11 bg-[linear-gradient(155deg,transparent_48%,#dff5f4_49%,#bcebee_72%,#fff_73%)]" />
-      </section>
+      </section><div className="mx-auto max-w-7xl px-3 py-5 sm:px-4 lg:px-6"><Link href="/adaptive-learning#learn-first" className="font-bold text-[#075f68] underline">See the Learn First lesson and practice example →</Link></div>
 
       <section
         id="workspace"

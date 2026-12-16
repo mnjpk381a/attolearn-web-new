@@ -13,7 +13,7 @@ const processes = [
   const child = spawn(process.execPath, [next, "dev", "-p", port], { cwd, stdio: "inherit", env: name === "new website" ? { ...process.env, ATTO_PREVIEW_DIST_DIR: ".next-preview" } : process.env });
   child.on("exit", (code) => {
     if (code && !stopping) {
-      console.error(`${name} stopped with exit code ${code}. Stop other dev servers, then restart npm run dev from the project root.`);
+      console.error(`${name} stopped with exit code ${code}. Stop other dev servers, then restart npm run dev from either website folder.`);
       process.exitCode = code;
       stop();
     }

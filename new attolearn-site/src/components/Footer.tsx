@@ -10,7 +10,7 @@ const columns = [
     { label: "Curriculum Content & CGO", href: "/curriculum-content" },
   ] },
   { title: "Solutions", links: [
-    { label: "Learners", href: "/start-here" },
+    { label: "Learners" },
     { label: "Families", href: "/families" },
     { label: "Find a Tutor" },
     { label: "Home Schooling", href: "/home-education" },
@@ -46,7 +46,7 @@ const columns = [
 export default function Footer() {
   return (
     <footer className="bg-[#007381] text-white">
-      <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-[1232px] px-3 py-8 sm:px-4 lg:px-6">
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-[1.2fr_repeat(5,minmax(0,1fr))] lg:gap-7">
           <div>
             <Link href="/" prefetch={false} className="inline-flex">

@@ -319,7 +319,7 @@ export default function TuitionCentresPage() {
             </div>
           </div>
         </div>
-      </section>
+      </section><div className="mx-auto max-w-7xl px-3 py-5 sm:px-4 lg:px-6"><Link href="/adaptive-learning#learn-first" className="font-bold text-[#075f68] underline">See the Learn First lesson and practice example →</Link></div>
       <section className="site-container py-16">
         <div className="grid gap-6 bg-white/80 px-7 py-6 md:grid-cols-[76px_1fr_auto] md:items-center">
           <span className="grid h-19 w-19 place-items-center rounded-full bg-[#16838a] text-white">

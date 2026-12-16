@@ -24,6 +24,7 @@ import {
   Users,
 } from "lucide-react";
 import { FamilySignupLink, TryDemoLink } from "@/constants/plans";
+import LearnFirstJourney from "@/components/LearnFirstJourney";
 
 const goals = [
   [
@@ -421,8 +422,8 @@ export default function HomePageClient() {
               <Btn href={FamilySignupLink}>
                 Start Adaptive Learning <ArrowRight className="h-4 w-4" />
               </Btn>
-              <Btn href="https://al.attolearn.com/try" target="_blank" outline>
-                <PlayCircle className="h-5 w-5" /> Try a Live Demo
+              <Btn href="#learn-first" outline>
+                <PlayCircle className="h-5 w-5" /> Try the lesson example
               </Btn>
             </div>
           </div>
@@ -869,6 +870,7 @@ export default function HomePageClient() {
           </div>
         </div>
       </section>
+      <LearnFirstJourney />
       <section className="bg-[#fffdf5] py-14 sm:py-16 lg:py-20">
         <div className="mx-auto w-full max-w-7xl px-3 sm:px-4 lg:px-6">
           <div className="mx-auto text-center">
@@ -993,7 +995,7 @@ export default function HomePageClient() {
             {/* Buttons */}
             <div className="mt-7 flex flex-col items-center justify-center gap-4 sm:flex-row sm:flex-wrap lg:flex-nowrap">
               <Link
-                href={TryDemoLink}
+                href="/join"
                 className="
             inline-flex
             h-12.5
@@ -1017,7 +1019,7 @@ export default function HomePageClient() {
               </Link>
 
               <Link
-                href="/papergenerator/demo"
+                href="#learn-first"
                 className="
             inline-flex
             h-12.5
@@ -1041,7 +1043,7 @@ export default function HomePageClient() {
           "
               >
                 <CalendarClock className="h-5 w-5" />
-                Try a Live Demo
+                Try the lesson example
               </Link>
 
               <Link
@@ -1162,16 +1164,16 @@ export default function HomePageClient() {
           </p>
           <div className="mt-7 flex flex-col justify-center gap-4 sm:flex-row">
             <Link
-              href={FamilySignupLink}
+              href="/join"
               className="inline-flex h-13.5 min-w-40.5 items-center justify-center rounded-[7px] bg-[#ffad12] px-7 text-[17px] font-bold text-white shadow-lg transition hover:-translate-y-0.5"
             >
               Start Free
             </Link>
             <Link
-              href="/contact"
+              href="/families"
               className="inline-flex h-13.5 min-w-43.5 items-center justify-center rounded-[7px] border-2 border-[#fffbed] bg-[#145556]/35 px-7 text-[17px] font-bold text-[#fffbed] transition hover:-translate-y-0.5"
             >
-              Talk to Sales
+              Explore Family plans
             </Link>
           </div>
         </div>

@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import HomeSample from "@/components/HomeSample";
 import {
   ArrowRight,
   Building2,
@@ -124,15 +125,10 @@ function ActionLink({
 }
 
 function CapabilityIcon({ index }: { index: number }) {
+  const Icon = [GraduationCap, CheckCircle2, ReceiptText][index] ?? GraduationCap;
   return (
-    <span aria-hidden className="relative block h-16 w-20 shrink-0">
-      <Image
-        src={`/images/homepage/home-hero-capability-icon-${index}.png`}
-        alt=""
-        fill
-        sizes="80px"
-        className="object-contain"
-      />
+    <span aria-hidden className="grid h-16 w-20 shrink-0 place-items-center rounded-xl bg-[#e8f7f2] text-[#08757b]">
+      <Icon className="h-9 w-9" strokeWidth={1.8} />
     </span>
   );
 }
@@ -170,27 +166,25 @@ export default function HomePageClient() {
                 <Users className="h-4 w-4" /> Learning and assessment
               </span>
               <h1 className="mt-4 text-[36px] font-black leading-[1.03] tracking-[-.035em] text-[#07163f] sm:text-[40px] lg:text-[42px]">
-                One connected platform for
-                <br /> every learner.
+                One connected platform for every learner.
                 <span className="mt-3 block font-black text-[#168f8c]">
-                  And everyone
-                  <br />
-                  who supports them.
+                  And everyone who helps them learn.
                 </span>
               </h1>
               <p className="home-hero-description mt-4 max-w-105 text-[13px] font-medium leading-5 text-[#1d3150]">
-                Explore adaptive practice, assessment and learning evidence for
-                students, families, tutors and tuition centres.
+                Learners get practice that adapts to their needs. Families,
+                tutors and tuition centres can set goals, see progress and
+                decide what to work on next.
               </p>
               <div className="mt-5 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap">
                 <Link
-                  href="/contact"
+                  href="/join"
                   className="inline-flex min-h-11 items-center justify-center gap-2 rounded-md bg-linear-to-r from-[#168f8c] to-[#08777c] px-6 text-sm font-extrabold text-white shadow-[0_8px_18px_rgba(8,119,124,.18)] transition hover:brightness-95"
                 >
-                  Ask about availability <ArrowRight className="h-4 w-4" />
+                  Choose how to start <ArrowRight className="h-4 w-4" />
                 </Link>
-                <ActionLink href="/adaptive-learning" outline>
-                  Explore Adaptive Learning
+                <ActionLink href="#sample" outline>
+                  Try a sample question
                 </ActionLink>
               </div>
             </div>
@@ -276,6 +270,7 @@ export default function HomePageClient() {
               </article>
             ))}
           </div>
+          <p className="mt-6 text-center text-sm text-[#344558]">Want to recommend AttoLearn? <Link href="/affiliates" className="font-bold text-[#075f68] underline">Explore the Affiliate programme</Link>.</p>
         </div>
       </section>
 
@@ -365,8 +360,23 @@ export default function HomePageClient() {
               </article>
             ))}
           </div>
+          <aside className="mt-8 rounded-xl border border-[#d9ece9] bg-[#f1f8f8] p-6" aria-labelledby="home-lesson-support">
+            <p className="text-xs font-bold uppercase tracking-widest text-[#08797d]">Lesson support</p>
+            <h3 id="home-lesson-support" className="mt-2 text-xl font-bold text-[#075f68]">Learn the method, then practise</h3>
+            <p className="mt-2 max-w-3xl text-base text-[#344558]">Open illustrated lesson explanations, work through step-by-step solved examples or watch an approved lesson video where available. Then try practice to see what to work on next.</p><Link href="/adaptive-learning#learn-first" className="mt-3 inline-block font-bold text-[#075f68] underline">Try the Learn First example →</Link>
+          </aside>
+          <div className="mt-6 grid gap-5 md:grid-cols-3">
+            {[
+              { audience: "Families & home educators", title: "Know what to practise next", points: ["Set a learning goal for your child.", "Give them practice that adapts to how they answer.", "See which skills they’ve mastered and what to revisit."], href: "/families", action: "Explore family features" },
+              { audience: "Independent tutors", title: "Make the next lesson count", points: ["Assign focused practice between lessons.", "See what each learner completed and where they needed help.", "Use those results to plan the next session."], href: "/tutors", action: "Explore tutor features" },
+              { audience: "Tuition centres", title: "Keep teachers and learners organised", points: ["Manage teachers and learners in one centre workspace.", "Link learners with parent or guardian approval.", "Assign practice and review results across the centre."], href: "/tuition-centres", action: "Explore centre features" },
+            ].map(item => <article key={item.title} className="flex flex-col rounded-xl border border-[#d9ece9] bg-white p-5"><p className="text-xs font-bold uppercase tracking-wide text-[#08797d]">{item.audience}</p><h3 className="mt-2 text-lg font-bold text-[#075f68]">{item.title}</h3><ul className="mt-3 list-disc space-y-2 pl-5 text-sm text-[#344558]">{item.points.map(point => <li key={point}>{point}</li>)}</ul><Link href={item.href} className="mt-auto pt-5 text-sm font-bold text-[#075f68] underline">{item.action}</Link></article>)}
+          </div>
+          <figure className="mt-6 rounded-xl border border-[#d9ece9] bg-[#f8fbfb] p-5"><figcaption><p className="text-xs font-bold uppercase tracking-wide text-[#08797d]">Example progress summary</p><strong className="mt-1 block text-lg text-[#075f68]">From a result to a next step</strong><p className="text-sm text-[#344558]">Illustrative demo data, not an actual learner record.</p></figcaption><dl className="mt-4 grid gap-3 sm:grid-cols-2"><div className="rounded-lg bg-white p-3"><dt className="text-sm font-semibold">Skill understood</dt><dd className="mt-1 text-sm">Recognise equivalent fractions</dd></div><div className="rounded-lg bg-white p-3"><dt className="text-sm font-semibold">Suggested next practice</dt><dd className="mt-1 text-sm">Compare fractions with different denominators</dd></div></dl></figure>
         </div>
       </section>
+
+      <HomeSample />
 
       <section className="bg-[linear-gradient(180deg,#fff_0%,#fbfffe_100%)] py-16 lg:py-20">
         <div className="site-container">
@@ -487,6 +497,8 @@ export default function HomePageClient() {
         </div>
       </section>
 
+      <section className="py-10" aria-label="Download and help"><div className="site-container grid gap-5 md:grid-cols-2"><Link href="/download-the-app" className="rounded-xl border border-[#d9ece9] bg-[#f1f8f8] p-6 text-[#075f68] hover:bg-[#e8f7f2]"><h2 className="text-xl font-bold">Download the App →</h2><p className="mt-2 text-base text-[#344558]">Find the app for your phone or continue on web.</p></Link><Link href="/faq" className="rounded-xl border border-[#d9ece9] bg-[#f1f8f8] p-6 text-[#075f68] hover:bg-[#e8f7f2]"><h2 className="text-xl font-bold">Browse the FAQ →</h2><p className="mt-2 text-base text-[#344558]">Find answers for your role without signing in.</p></Link></div></section>
+
       <section className="bg-[#fbfcff] py-16">
         <div className="site-container">
           <div className="text-center">
@@ -567,10 +579,10 @@ export default function HomePageClient() {
               Start Free
             </Link>
             <Link
-              href="/contact"
+              href="/faq"
               className="inline-flex min-h-12 items-center justify-center rounded-lg border-2 border-white/80 bg-[#075f68]/25 px-9 text-[16px] font-extrabold text-white transition hover:bg-white/10"
             >
-              Talk to Sales
+              Find an answer
             </Link>
           </div>
         </div>

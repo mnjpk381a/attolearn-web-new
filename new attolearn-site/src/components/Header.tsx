@@ -29,6 +29,17 @@ export default function Header() {
     return () => document.removeEventListener("mousedown", onDown);
   }, []);
 
+  useEffect(() => {
+    const onEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setMobileOpen(false);
+        setOpenDropdown(null);
+      }
+    };
+    document.addEventListener("keydown", onEscape);
+    return () => document.removeEventListener("keydown", onEscape);
+  }, []);
+
   return (
     <header
       ref={headerRef}
@@ -221,6 +232,7 @@ export default function Header() {
                     >
                       <button
                         type="button"
+                        aria-expanded={isOpen}
                         className="flex w-full items-center justify-between bg-gray-50 px-3 py-2 text-left text-sm font-semibold text-black focus:outline-none focus-visible:outline-none focus:ring-0"
                         onClick={() => setOpenDropdown(isOpen ? null : key)}
                       >
