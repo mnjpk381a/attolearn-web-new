@@ -2,6 +2,19 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   devIndicators: false,
+  async rewrites() {
+    if (process.env.NODE_ENV !== "development") return [];
+    return {
+      beforeFiles: [
+        { source: "/new-website", destination: "http://127.0.0.1:3001/new-website" },
+        { source: "/new-website/:path*", destination: "http://127.0.0.1:3001/new-website/:path*" },
+      ],
+      afterFiles: [],
+      fallback: [
+        { source: "/images/:path*", destination: "http://127.0.0.1:3001/new-website/images/:path*" },
+      ],
+    };
+  },
   async redirects() {
     return [
       {
