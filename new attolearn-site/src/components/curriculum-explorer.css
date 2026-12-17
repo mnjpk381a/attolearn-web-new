@@ -10,3 +10,130 @@
 .public-site .ce .ce-year-help{font-size:13px}
 @media(min-width:640px){.public-site .ce .ce-wrap{padding-inline:16px}}
 @media(min-width:1024px){.public-site .ce .ce-wrap{padding-inline:24px}}
+
+/* Keep the dropdown's existing border and suppress the blue focus ring. */
+.public-site .ce .ce-controls select:is(:focus, :active) {
+  outline: none !important;
+  border-color: #dee4ef !important;
+  box-shadow: none !important;
+}
+
+.public-site .ce .ce-controls select:focus-visible {
+  outline: none !important;
+  border-color: #dee4ef !important;
+  box-shadow: none !important;
+}
+
+.public-site .coverage-page .ce {
+  min-height: calc(100vh - 76px);
+  padding-block: 24px 35px;
+}
+
+.public-site .coverage-page .ce-intro h1 {
+  margin: 0;
+  color: #191b47 !important;
+  font-size: clamp(1.65rem, 3.5vw, 2.35rem) !important;
+}
+
+.public-site .coverage-page .ce-intro p:last-child {
+  max-width: 620px;
+  margin: 3px auto 14px;
+}
+
+.public-site .coverage-page .ce-subjects {
+  margin: 12px auto 14px;
+}
+
+.public-site .coverage-page .ce-years {
+  max-width: 925px;
+  margin-inline: auto;
+  padding-block: 11px 21px;
+}
+
+.public-site .coverage-page .ce-years button:disabled {
+  border: 1px solid #bdc8d6;
+  background: #e2e7ef;
+  color: #4c5d70;
+  opacity: 1;
+}
+
+.public-site .coverage-page .ce-sheet {
+  max-width: 1170px;
+  margin-inline: auto;
+}
+
+.public-site .coverage-page .ce-sheet h2 {
+  font-size: clamp(1.3rem, 3.1vw, 1.82rem) !important;
+}
+
+.public-site .coverage-page .ce-try-panel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-top: 15px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: #edf4ff;
+}
+
+.public-site .coverage-page .ce-try-panel p {
+  margin: 2px 0 0;
+}
+
+.public-site .coverage-page .ce-try-panel a {
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: #2453aa;
+  color: #fff;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.public-site .coverage-page .ce-year-details {
+  margin-top: 15px;
+}
+
+.public-site .coverage-page .ce-year-details summary {
+  cursor: pointer;
+  font-weight: 800;
+}
+
+@media (max-width: 650px) {
+  .public-site .coverage-page .ce { padding-block: 18px 24px; }
+  .public-site .coverage-page .ce-years { max-width: 460px; gap: 9px; }
+  .public-site .coverage-page .ce-years button { width: clamp(40px, 13vw, 58px); min-height: 40px; border-radius: 13px; }
+}
+
+/* Standalone Coverage page follows the approved preview's spacing and shape. */
+.public-site > main.coverage-page > section.ce {
+  padding: 24px 0 35px !important;
+  background: radial-gradient(ellipse 420px 560px at -11% 48%,#e9e5fa 0 62%,transparent 63%),radial-gradient(ellipse 350px 340px at 107% 54%,#fff0d8 0 61%,transparent 62%),#f1f5ff;
+}
+.public-site .coverage-page .ce-wrap { max-width: 1232px; }
+.public-site .coverage-page .ce-intro { max-width: 925px; margin-inline: auto; }
+.public-site .coverage-page .ce-controls { gap: 9px; }
+.public-site .coverage-page .ce-controls select { padding-right: 26px; }
+.public-site .coverage-page .ce-years { max-width: 100%; flex-wrap: nowrap; gap: clamp(5px, .95vw, 12px); padding-bottom: 19px; }
+.public-site .coverage-page .ce-years::before { content: ""; position: absolute; z-index: -1; inset: 17px 0 -9px; border-radius: 50% 50% 0 0; border-top: 11px solid #ffffffb3; }
+.public-site .coverage-page .ce-years button:not(:disabled) { margin-top: var(--ce-offset); transform: rotate(var(--ce-lean)); }
+.public-site .coverage-page .ce-years button:disabled { transform: none; }
+.public-site .coverage-page .ce-year-help { margin: 0 0 10px; }
+.public-site .coverage-page .ce-sheet { padding: clamp(15px,2.25vw,27px); }
+.public-site .coverage-page .ce-sheet-icon { flex: none; }
+.public-site .coverage-page .ce-sheet-icon.ce-maths-icon { background: #7c38e0; color: #fff; font-size: 22px; font-weight: 900; letter-spacing: .06em; }
+.public-site .coverage-page .ce-subjects button[aria-pressed="true"] { box-shadow: 0 4px 12px #4249760b; }
+.public-site .coverage-page .ce-sample-note { margin: 14px 0 12px; color: #526174; font-size: 13px !important; }
+.public-site .coverage-page .ce-sample-note strong { color: #453365; }
+.public-site .coverage-page .ce-empty { border: 1px solid #e2e6ee; background: #fff; padding: 6px; border-radius: 17px; margin: 0; }
+.public-site .coverage-page .ce-empty strong { display: block; padding: 10px; border-radius: 13px; background: linear-gradient(105deg,#e1f3ed,#e6f4ff); }
+.public-site .coverage-page .ce-empty p { padding: 0 12px; margin: 11px 0 14px; color: #526174; }
+.public-site .coverage-page .ce-guest-empty { margin: 12px 0 0; }
+@media (max-width: 650px) {
+  .public-site > main.coverage-page > section.ce { padding: 18px 0 24px !important; }
+  .public-site .coverage-page .ce-years { flex-wrap: wrap; max-width: 460px; }
+  .public-site .coverage-page .ce-years::before { display: none; }
+  .public-site .coverage-page .ce-years button { margin-top: 0 !important; transform: none !important; }
+  .public-site .coverage-page .ce-sheet-icon { min-width: 45px; min-height: 45px; font-size: 24px; }
+}
