@@ -1,6 +1,6 @@
-import CurriculumExplorer from "@/components/CurriculumExplorer";
 "use client";
 
+import CurriculumExplorer from "@/components/CurriculumExplorer";
 import Image from "next/image";
 import { TutorJoinLink } from "@/constants/plans";
 import Link from "next/link";
