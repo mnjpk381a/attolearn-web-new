@@ -16,7 +16,7 @@ export const navItems: NavItem[] = [
     children: [
       { label: "Learners", href: "/learners" },
       { label: "Families", href: "/families" },
-      { label: "Find a Tutor", href: "/find-a-tutor", disabled: true },
+      { label: "Find a Tutor", href: "/find-a-tutor" },
       { label: "Home Schooling", href: "/home-education" },
       { label: "Independent Tutors", href: "/tutors" },
       { label: "Tuition Centres", href: "/tuition-centres" },

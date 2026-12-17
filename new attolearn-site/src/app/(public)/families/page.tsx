@@ -605,10 +605,10 @@ export default function FamiliesPage() {
                   Start Free <ArrowRight className="h-5 w-5" />
                 </Link>
                 <Link
-                  href="/contact"
+                  href="/find-a-tutor"
                   className="inline-flex min-h-12 min-w-40 items-center justify-center gap-3 rounded-lg border-2 border-[#16868b] bg-[#fffdf5]/90 px-7 text-[15px] font-extrabold text-[#075f68] transition hover:bg-white"
                 >
-                  Talk to Sales <Headphones className="h-4.5 w-4.5" />
+                  Find a Tutor <Headphones className="h-4.5 w-4.5" />
                 </Link>
               </div>
             </div>

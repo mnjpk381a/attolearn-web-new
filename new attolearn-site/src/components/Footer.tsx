@@ -12,7 +12,7 @@ const columns = [
   { title: "Solutions", links: [
     { label: "Learners", href: "/learners" },
     { label: "Families", href: "/families" },
-    { label: "Find a Tutor" },
+    { label: "Find a Tutor", href: "/find-a-tutor" },
     { label: "Home Schooling", href: "/home-education" },
     { label: "Tutors", href: "/tutors" },
     { label: "Tuition Centres", href: "/tuition-centres" },
@@ -62,11 +62,7 @@ export default function Footer() {
               <ul className="mt-2 space-y-1.5 text-sm leading-5">
                 {column.links.map((item) => (
                   <li key={item.label}>
-                    {"href" in item ? (
-                      <Link href={item.href} prefetch={false} className="hover:underline">{item.label}</Link>
-                    ) : (
-                      <span className="text-white/80" title="Coming soon">{item.label}</span>
-                    )}
+                    <Link href={item.href} prefetch={false} className="hover:underline">{item.label}</Link>
                   </li>
                 ))}
               </ul>
