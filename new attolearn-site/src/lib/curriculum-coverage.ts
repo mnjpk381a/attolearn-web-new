@@ -1,4 +1,4 @@
-export type CoverageCountry = "AU" | "GB" | "US";
+export type CoverageCountry = "AU" | "GB" | "NZ" | "US" | "OTHER";
 export type CoverageSubject = "Mathematics" | "English" | "Science";
 
 export type ApprovedCoverage = {
