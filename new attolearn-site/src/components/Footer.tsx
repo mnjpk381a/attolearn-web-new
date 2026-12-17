@@ -10,7 +10,7 @@ const columns = [
     { label: "Curriculum Content & CGO", href: "/curriculum-content" },
   ] },
   { title: "Solutions", links: [
-    { label: "Learners" },
+    { label: "Learners", href: "/learners" },
     { label: "Families", href: "/families" },
     { label: "Find a Tutor" },
     { label: "Home Schooling", href: "/home-education" },

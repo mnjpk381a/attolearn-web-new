@@ -14,7 +14,7 @@ export const navItems: NavItem[] = [
   {
     label: "Who it’s for",
     children: [
-      { label: "Learners", href: "/learners", disabled: true },
+      { label: "Learners", href: "/learners" },
       { label: "Families", href: "/families" },
       { label: "Find a Tutor", href: "/find-a-tutor", disabled: true },
       { label: "Home Schooling", href: "/home-education" },
@@ -28,12 +28,21 @@ export const navItems: NavItem[] = [
     children: [
       { label: "Learning Philosophy", href: "/why-attolearn" },
       { label: "Assessment & Paper Generator", href: "/paper-generator" },
-      { label: "Curriculum Coverage", href: "/curriculum-coverage", disabled: true },
+      { label: "Curriculum Coverage", href: "/curriculum-coverage" },
     ],
   },
   { label: "Adaptive Learning", href: "/adaptive-learning" },
   { label: "Pricing", href: "/pricing" },
   { label: "Download the App", href: "/download-the-app" },
+  {
+    label: "Company",
+    children: [
+      { label: "About", href: "/about" },
+      { label: "Partners", href: "/partners" },
+      { label: "Team", href: "/team" },
+      { label: "Learning Philosophy", href: "/why-attolearn" },
+    ],
+  },
   {
     label: "Help",
     children: [
