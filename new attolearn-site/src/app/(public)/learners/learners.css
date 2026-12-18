@@ -12,7 +12,23 @@
 .public-site .learners-page .lp-hero{padding:clamp(26px,4.3vw,54px) 0 33px;background:radial-gradient(ellipse at 84% 28%,#ffe391 0 12%,transparent 41%),radial-gradient(ellipse at 94% 80%,#b9efe2 0 16%,transparent 42%),linear-gradient(115deg,#e5f8f1,#e4edff 74%,#f1e6fb);border-radius:0 0 29px 29px}
 .public-site .learners-page .lp-hero-grid{grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:24px}
 .public-site .learners-page .lp-tag{display:inline-block;background:#fff;border:1px solid #afc9ee;border-radius:999px;padding:5px 12px;color:#264488!important}
-.public-site .learners-page .lp-hero h1{color:#192a55!important;letter-spacing:-.055em!important;margin:11px 0 13px;max-width:17ch}
+.public-site .learners-page .lp-hero h1{color:#192a55!important;margin:11px 0 13px;max-width:17ch}
+.public-site .learners-page .lp-pathways > .lp-kicker {
+  font-weight: 800 !important;
+}
+
+.public-site .learners-page .lp-pathways > #lp-ways {
+  font-size: clamp(1.375rem, 2.4vw, 2rem) !important;
+}
+
+.public-site .learners-page .lp-pathways > .lp-path-grid {
+  margin-top: 16px;
+}
+
+.public-site .learners-page .lp-quick h2 {
+  font-size: 1rem !important;
+  line-height: 1.35 !important;
+}
 .public-site .learners-page .lp-hero h1 em{color:#50369e!important;font-weight:inherit}
 .public-site .learners-page .lp-intro{max-width:46ch;margin-bottom:15px}
 .public-site .learners-page .lp-tiles{gap:9px;margin:0}
@@ -51,14 +67,14 @@
 .public-site .learners-page .lp-goal{background:linear-gradient(145deg,#e9e1ff,#fff 83%);border-color:#a58bd8}
 .public-site .learners-page .lp-free{background:linear-gradient(145deg,#ccf5e8,#fff 83%);border-color:#56b59b}
 .public-site .learners-page .lp-revise{background:linear-gradient(145deg,#ffe4a0,#fff 83%);border-color:#dca947}
-.public-site .learners-page .lp-path-icon{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:10px;background:#d9c6ff}
+.public-site .learners-page .lp-path-icon{display:inline-grid;place-items:center;width:48px;height:48px;border-radius:12px;background:#d9c6ff;font-size:26px;line-height:1}
+.public-site .learners-page .lp-quick article>span{font-size:30px;line-height:1.2}
 .public-site .learners-page .lp-free .lp-path-icon{background:#a9e4d2}
 .public-site .learners-page .lp-revise .lp-path-icon{background:#ffda72}
 .public-site .learners-page .lp-quick article:nth-child(1){background:#e8f2ff}
 .public-site .learners-page .lp-quick article:nth-child(2){background:#f5ebff}
 .public-site .learners-page .lp-quick article:nth-child(3){background:#e2f7ed}
 .public-site .learners-page .lp-progress{background:linear-gradient(120deg,#cdf3ea,#e4ebff)}
-.public-site .learners-page .lp-more>div{background:#fff7df}
 @media(max-width:920px){.public-site .learners-page .lp-path-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:850px){.public-site .learners-page .lp-engine-grid{grid-template-columns:1fr}.public-site .learners-page .lp-hero-grid{grid-template-columns:minmax(0,1.45fr) minmax(0,.55fr);gap:9px}}
 @media(max-width:680px){.public-site .learners-page .lp-path-grid{grid-template-columns:1fr}}
@@ -70,10 +86,36 @@
 .public-site .learners-page .lp-tabs button:nth-child(1)[aria-pressed=true]{background:#e9ddff;color:#4e338c}
 .public-site .learners-page .lp-tabs button:nth-child(2)[aria-pressed=true]{background:#ffedbd;color:#784300}
 .public-site .learners-page .lp-tabs button:nth-child(3)[aria-pressed=true]{background:#d7f3e8;color:#0c614b}
-.public-site .learners-page .lp-more{padding-top:31px;padding-bottom:31px}
-.public-site .learners-page .lp-more>div{border-radius:20px;padding:18px 20px}
-.public-site .learners-page .lp-more{margin-top:30px;margin-bottom:30px;padding:18px 20px;background:#fff7df;border-radius:20px}
-.public-site .learners-page .lp-more>div{padding:0;background:transparent}
+.public-site .learners-page .lp-more {
+  display: block;
+  padding-block: 31px;
+}
+
+.public-site .learners-page .lp-more-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 18px 20px;
+  border-radius: 20px;
+  background: #fff7df;
+}
+
+.public-site .learners-page .lp-more-box #lp-more-title {
+  margin: 0;
+  font-size: clamp(1.375rem, 2.4vw, 2rem) !important;
+}
+
+.public-site .learners-page .lp-more-box p {
+  margin: 0;
+  color: #4c5d56;
+}
+
+.public-site .learners-page > .lp-more + .lp-parent {
+  margin-block-start: 0;
+  padding-bottom: 54px;
+}
 
 /* Practice preview labels and session rail follow the approved reference. */
 .public-site .learners-page .lp-engine-intro .lp-kicker{font-weight:900!important;color:#2b1a70!important;letter-spacing:.1em}
@@ -124,7 +166,13 @@
 .public-site .learners-page .lp-curriculum .ce-controls{gap:10px}
 .public-site .learners-page .lp-curriculum .ce-controls select{font-weight:700;color:#173c4d}
 .public-site .learners-page .lp-curriculum .ce-years{margin:13px 0 10px}
-.public-site .learners-page .lp-curriculum .ce-years button{width:51px;height:42px;border-radius:11px;font-weight:800}
+.public-site .learners-page .lp-curriculum .ce-years button{width:51px;min-height:42px;border-radius:12px}
+.public-site .learners-page .lp-curriculum .ce-years button > span{font-size:15px;font-weight:800}
+.public-site .learners-page .lp-curriculum :is(button, select, a):focus:not(:focus-visible),
+.public-site .learners-page .lp-curriculum .ce-years button[aria-pressed=true]:not(:focus-visible) {
+  outline: none;
+  box-shadow: none;
+}
 .public-site .learners-page .lp-curriculum .ce-year-help{text-align:center;margin:0 0 14px}
 .public-site .learners-page .lp-curriculum .ce-sheet{padding:12px 15px}
 .public-site .learners-page .lp-curriculum .ce-sheet-head h2{font-size:18px!important}
@@ -137,3 +185,115 @@
 .public-site .learners-page .lp-curriculum .ce-sheet:has(.ce-learner-example) .ce-sheet-head{display:none}
 .public-site .learners-page .lp-curriculum .ce-learner-example>strong{display:block;font-size:18px;color:#173c4d}
 .public-site .learners-page .lp-curriculum .ce-learner-example>strong span{display:inline-block;margin-left:8px;font-size:12px;font-weight:700;color:#45566b}
+
+.public-site .learners-page > section + section,
+.public-site .learners-page > section + .lp-parent {
+  margin-block-start: clamp(20px, 3vw, 32px);
+}
+
+.public-site .learners-page > section {
+  margin-block-end: 0;
+}
+
+.public-site .learners-page .lp-curriculum .ce :is(button, select, a):is(:focus, :active, [aria-pressed="true"]) {
+  outline: none;
+  box-shadow: none;
+}
+
+.public-site .learners-page .lp-curriculum .ce :is(button, select, a):focus-visible {
+  background-color: #e8f0fa;
+}
+
+.public-site .learners-page .lp-curriculum .ce-subjects button[aria-pressed="true"],
+.public-site .learners-page .lp-curriculum .ce-years button[aria-pressed="true"] {
+  border-color: transparent;
+  outline: none;
+  box-shadow: none;
+}
+
+.public-site .learners-page .lp-curriculum .ce-learner-example ul {
+  list-style: disc;
+}
+
+.public-site .learners-page .lp-curriculum .ce-year-help {
+  font-size: 13px !important;
+}
+
+/* Bottom sections follow the Learners reference. */
+.public-site .learners-page > .lp-progress {
+  padding-block: 30px;
+  background: linear-gradient(120deg, #cdf3ea, #e4ebff);
+}
+
+.public-site .learners-page :is(.lp-progress-grid, .lp-more, .lp-end-wrap) {
+  width: min(1120px, calc(100% - 30px));
+  margin-inline: auto;
+  padding-inline: 0;
+}
+
+.public-site .learners-page .lp-progress-grid {
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 25px;
+}
+
+.public-site .learners-page .lp-progress-grid > .lp-card {
+  padding: 24px;
+  border-radius: 23px;
+  background: #fff;
+  box-shadow: 0 8px 24px #173c4d0a;
+}
+
+.public-site .learners-page .lp-progress-grid .lp-card .lp-kicker {
+  display: inline-block;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: #ffefc2;
+  color: #593f09 !important;
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+.public-site .learners-page .lp-progress-grid > div .lp-button {
+  margin-top: 15px;
+  background: #fff;
+  border-color: #a9cbd3;
+  color: #0c6076 !important;
+}
+
+.public-site .learners-page > .lp-progress + .lp-more {
+  margin-block-start: 0;
+}
+
+.public-site .learners-page .lp-more-box #lp-more-title {
+  font-size: 1.5rem !important;
+}
+
+.public-site .learners-page .lp-more-box .lp-button {
+  min-height: 47px;
+  border-color: #0c6076;
+  border-radius: 13px;
+  background: #0c6076;
+}
+
+.public-site .learners-page > .lp-more + .lp-parent {
+  padding-block: 23px;
+  background: #eaf5f2;
+}
+
+.public-site .learners-page .lp-end-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
+}
+
+.public-site .learners-page .lp-end-wrap p {
+  margin: 0;
+}
+
+@media (max-width: 680px) {
+  .public-site .learners-page .lp-progress-grid {
+    grid-template-columns: 1fr;
+  }
+}
